@@ -13,6 +13,7 @@
 #include "DLFixedVector.inl"
 #include "DLPoint.h"
 #include "DLSingleton.inl"
+#include "DLTypeList.h"
 #include "detail/DLFunctor.h"
 #include "detail/DLRandomGeneratorLCG.h"
 #include "detail/DLRandomGeneratoXorshift.h"
