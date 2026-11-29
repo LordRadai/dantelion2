@@ -9,6 +9,15 @@ namespace DLRF
 	class DLAbstractInvokeContext : public DLUT::DLNonCopyable
 	{
 	public:
+		template<typename T>
+		T GetArg(dl_uint index) const
+		{
+			if (m_rtCheckFlag & (1 << index))
+				return *static_cast<typename std::remove_reference<T>::type*>(m_args[index].Get());
+
+			return m_primitives[index].GetValue<T>();
+		}
+
 	protected:
 		const static dl_size MAX_PARAM_SIZE = DLParameterInfo::MAX_PARAM_SIZE;
 

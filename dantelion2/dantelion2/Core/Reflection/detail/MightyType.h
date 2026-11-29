@@ -6,6 +6,25 @@ namespace DLRFD
 {
     class MightyType
     {
+    public:
+        template<typename T>
+        T GetValue() const
+        {
+            typedef typename std::remove_cv<typename std::remove_reference<T>::type>::type U;
+            return _GetValue<T>(DLUT::DLIntToType<
+                std::is_pointer<U>::value ? 3 :
+                std::is_floating_point<U>::value ? 2 :
+                (std::is_integral<U>::value || std::is_enum<U>::value) ? 1 : 0>());
+        }
+
+        template<typename T>
+		void SetValue(const T& value)
+		{
+			m_type = MT_SCALAR;
+			m_i64 = static_cast<dl_int64>(value);
+		}
+
+    private:
         enum
         {
             MT_VOID = 0,
@@ -43,12 +62,13 @@ namespace DLRFD
         };
 
         DLRF::DLTypeID m_tid;
-    public:
-        template<typename T>
-		void SetValue(const T& value)
-		{
-			m_type = MT_SCALAR;
-			m_i64 = static_cast<dl_int64>(value);
-		}
+
+        template<typename T> T _GetValue(DLUT::DLIntToType<0>) const
+        {
+            return *reinterpret_cast<typename std::remove_reference<T>::type*>(const_cast<dl_uint32*>(m_obj));
+        }
+        template<typename T> T _GetValue(DLUT::DLIntToType<1>) const { return (T)m_i64; }
+        template<typename T> T _GetValue(DLUT::DLIntToType<2>) const { return (T)m_f64; }
+        template<typename T> T _GetValue(DLUT::DLIntToType<3>) const { return (T)m_ptr; }
     };
 }
