@@ -10,10 +10,10 @@ namespace DLGR
 	{
 		DLUT::DLMap<dl_uint, DLFontData*> m_FontMap;
 		DLFontData* m_pRootFont;
-		DLKR::DLDummySyncObject* m_pSync;
+		DLKR::DLDummySyncObject* m_pMgr;
 	public:
-		DLFontSet() : m_pRootFont(nullptr), m_pSync(nullptr) {}
-		DLFontSet(DLKR::DLDummySyncObject& pSync, DLKR::DLAllocator* pAllocator);
+		DLFontSet() : m_pRootFont(nullptr), m_pMgr(nullptr) {}
+		DLFontSet(DLKR::DLDummySyncObject& pMgr, DLKR::DLAllocator* pAllocator);
 		~DLFontSet();
 
 		DLFontData* GetFont(dl_uint id);
