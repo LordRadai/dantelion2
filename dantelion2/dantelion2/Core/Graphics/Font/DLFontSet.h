@@ -12,7 +12,7 @@ namespace DLGR
 		DLFontData* m_pRootFont;
 		DLKR::DLDummySyncObject* m_pSync;
 	public:
-		DLFontSet() {}
+		DLFontSet() : m_pRootFont(nullptr), m_pSync(nullptr) {}
 		DLFontSet(DLKR::DLDummySyncObject& pSync, DLKR::DLAllocator* pAllocator);
 		~DLFontSet();
 
