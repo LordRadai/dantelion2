@@ -39,10 +39,10 @@ namespace DLGR
 		dl_float32 m_fVar80;
 		dl_int m_iVar84;
 		dl_uint m_Flags;
-		dl_float32 m_fVar8C;
+		dl_uint m_FontID;
 		dl_float32 m_fVar90;
 		dl_float32 m_fLinePitch;
-		dl_uint m_FontID;
+		dl_float32 m_fVar98;
 		dl_float32 m_fVar9C;
 		dl_float32 m_fVarA0;
 		DLTextProcessManager* m_pTextProcessManager;
