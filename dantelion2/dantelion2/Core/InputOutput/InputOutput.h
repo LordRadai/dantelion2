@@ -3,6 +3,7 @@
 #include "DLPathUtil.h"
 #include "DLMemoryInputStream.h"
 #include "DLInputStreamReader.h"
+#include "DLFileDeviceManager.h"
 #include "DLFileInputStream.h"
 #include "DLFileOutputStream.h"
 #include "DLCharacterOutputStreamWriter.h"
