@@ -67,6 +67,16 @@ namespace DLRF
 		void AddMethod(DLMethodInvoker<DLMethodInvokeContext>* pMethodInvoker, const dl_char* methodName, const dl_wchar* wMethodName);
 		DLMethod* FindMethod(const dl_char* methodName);
 
+		dl_bool IsKindOf(const DLRuntimeClass* pBase) const
+		{
+			for (const DLRuntimeClass* pRC = this; pRC; pRC = pRC->m_pParentClass)
+			{
+				if (pRC == pBase)
+					return true;
+			}
+			return false;
+		}
+
 		dl_bool IsOfType(const dl_char* typeName) const
 		{
 			if (strcmp(this->GetName(), typeName) == 0)
@@ -83,6 +93,7 @@ namespace DLRF
 			return false;
 		}
 
+		const DLRuntimeClass* GetParent() const { return m_pParentClass; }
 		void SetParent(DLRuntimeClass* pParent);
 
 		static void RegisterRuntimeClass(DLRuntimeClass* pRC);
