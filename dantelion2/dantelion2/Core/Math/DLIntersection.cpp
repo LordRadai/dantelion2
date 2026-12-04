@@ -1119,4 +1119,79 @@ namespace DLMT
 
         return isIntersecting ? RESULT_INTERSECT : RESULT_INSIDE;
     }
+
+    dl_bool DLIIntersection::Test(DL_RAY_PARAMTYPE Ray, DL_AABB_PARAMTYPE AABB)
+    {
+        const DL_VECTOR4AL& orig = Ray.GetOrigin();
+        const DL_VECTOR4AL& dir = Ray.GetDirection();
+        const DL_VECTOR4AL& vMin = AABB.GetMin();
+        const DL_VECTOR4AL& vMax = AABB.GetMax();
+
+        const dl_float32 o[3] = { orig.x, orig.y, orig.z };
+        const dl_float32 d[3] = { dir.x, dir.y, dir.z };
+        const dl_float32 mn[3] = { vMin.x, vMin.y, vMin.z };
+        const dl_float32 mx[3] = { vMax.x, vMax.y, vMax.z };
+
+        dl_float32 tMin = 0.f;
+        dl_float32 tMax = FLT_MAX;
+
+        for (int i = 0; i < 3; i++)
+        {
+            if (std::abs(d[i]) < 1e-6f)
+            {
+                if (o[i] < mn[i] || o[i] > mx[i])
+                    return false;
+                continue;
+            }
+
+            const dl_float32 invD = 1.f / d[i];
+            dl_float32 t0 = (mn[i] - o[i]) * invD;
+            dl_float32 t1 = (mx[i] - o[i]) * invD;
+
+            if (t0 > t1) { const dl_float32 tmp = t0; t0 = t1; t1 = tmp; }
+
+            if (t0 > tMin) tMin = t0;
+            if (t1 < tMax) tMax = t1;
+
+            if (tMin > tMax)
+                return false;
+        }
+
+        return true;
+    }
+
+    dl_bool DLIIntersection::Find(DL_RAY_PARAMTYPE Ray, DL_TRIANGLE_PARAMTYPE Tri, dl_float32* pfRayP, dl_float32* pfTriP0, dl_float32* pfTriP1)
+    {
+        const DL_VECTOR4AL edge1 = Tri.GetEdge(0);
+        const DL_VECTOR4AL edge2 = Tri.GetEdge(1);
+        const DL_VECTOR4AL dir = Ray.GetDirection();
+
+        const DL_VECTOR4AL pvec = dir.Cross(edge2);
+        const dl_float32 det = edge1.Dot(pvec);
+
+        if (std::abs(det) < 1e-6f)
+            return false;
+
+        const dl_float32 invDet = 1.f / det;
+
+        const DL_VECTOR4AL tvec = Ray.GetOrigin() - Tri.GetOrigin();
+        const dl_float32 u = tvec.Dot(pvec) * invDet;
+        if (u < 0.f || u > 1.f)
+            return false;
+
+        const DL_VECTOR4AL qvec = tvec.Cross(edge1);
+        const dl_float32 v = dir.Dot(qvec) * invDet;
+        if (v < 0.f || u + v > 1.f)
+            return false;
+
+        const dl_float32 t = edge2.Dot(qvec) * invDet;
+        if (t < 0.f)
+            return false;
+
+        if (pfRayP) *pfRayP = t;
+        if (pfTriP0) *pfTriP0 = u;
+        if (pfTriP1) *pfTriP1 = v;
+
+        return true;
+    }
 }

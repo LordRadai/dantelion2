@@ -111,6 +111,11 @@ namespace DLMT
             DL_TRIANGLE_PARAMTYPE Tri
         );
 
+        static dl_bool Test(
+            DL_RAY_PARAMTYPE Ray,
+            DL_AABB_PARAMTYPE AABB
+        );
+
         /*
         static dl_bool Test(
             DL_RAY_PARAMTYPE Ray,
@@ -126,11 +131,6 @@ namespace DLMT
         static inline dl_bool Test(
             DL_RAY_PARAMTYPE Ray,
             DL_SPHERE_PARAMTYPE Sphere
-        );
-
-        static dl_bool Test(
-            DL_RAY_PARAMTYPE Ray,
-            DL_AABB_PARAMTYPE AABB
         );
 
         static dl_bool Test(
@@ -450,6 +450,14 @@ namespace DLMT
                 DL_TRIANGLE_PARAMTYPE Triangle
             );
 
+        static dl_bool Find(
+            DL_RAY_PARAMTYPE Ray,
+            DL_TRIANGLE_PARAMTYPE Tri,
+            dl_float32* pfRayP,
+            dl_float32* pfTriP0,
+            dl_float32* pfTriP1
+        );
+
         /*
         static dl_bool Find(
             DL_SEGMENT_PARAMTYPE Seg,
@@ -543,14 +551,6 @@ namespace DLMT
             DL_LSS_PARAMTYPE LSS,
             dl_float32 afRayP[2],
             dl_uint32* puQuantity
-        );
-
-        static dl_bool Find(
-            DL_RAY_PARAMTYPE Ray,
-            DL_TRIANGLE_PARAMTYPE Tri,
-            dl_float32* pfRayP,
-            dl_float32* pfTriP0,
-            dl_float32* pfTriP1
         );
 
         static dl_bool Find(
@@ -794,7 +794,6 @@ namespace DLMT
             dl_float32* pfTime
         );
         */
-
     private:
         /*
         static dl_float32 __GetVertexIntersection(
