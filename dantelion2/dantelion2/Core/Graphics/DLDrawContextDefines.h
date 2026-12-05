@@ -262,6 +262,179 @@ namespace DLGR
 		DLINDEXFMT_FORCE_DWORD = 0x7FFFFFFF,
 	};
 
+    enum DLConditionalRenderingPassType
+    {
+        DLCRT_RENDERING,
+        DLCRT_SURVEY,
+        DLCRT_SURVEY_AND_RENDERING,
+
+        DLCRT_NUM,
+        DLCRT_FORCE_DWORD = 0x7FFFFFFF,
+    };
+
+    enum DLRenderTargetIndex
+    {
+        DLRTINDEX_INVALID = -1,
+        DLRTINDEX_TARGET_0,
+        DLRTINDEX_TARGET_1,
+        DLRTINDEX_TARGET_2,
+        DLRTINDEX_TARGET_3,
+        DLRTINDEX_TARGET_NUM,
+        DLRTINDEX_DEPTH_STENCIL = DLRTINDEX_TARGET_NUM,
+
+        DLRTINDEX_FORCE_DWORD = 0x7FFFFFFF,
+    };
+
+    enum DLBlendOperation
+    {
+        DLBLENDOP_ADD,
+        DLBLENDOP_SUBTRACT,
+        DLBLENDOP_REVSUBTRACT,
+        DLBLENDOP_MIN,
+        DLBLENDOP_MAX,
+
+        DLBLENDOP_NUM,
+        DLBLENDOP_FORCE_DWORD = 0x7FFFFFFF,
+    };
+
+    enum DLBlendFactor
+    {
+        DLBLENDFACTOR_ZERO,
+        DLBLENDFACTOR_ONE,
+        DLBLENDFACTOR_SRCCOLOR,
+        DLBLENDFACTOR_INVSRCCOLOR,
+        DLBLENDFACTOR_SRCALPHA,
+        DLBLENDFACTOR_INVSRCALPHA,
+        DLBLENDFACTOR_DSTALPHA,
+        DLBLENDFACTOR_INVDSTALPHA,
+        DLBLENDFACTOR_DSTCOLOR,
+        DLBLENDFACTOR_INVDSTCOLOR,
+        DLBLENDFACTOR_SRCALPHASAT,
+        DLBLENDFACTOR_BLENDFACTOR,
+        DLBLENDFACTOR_INVBLENDFACTOR,
+        DLBLENDFACTOR_CONSTANTALPHA,
+        DLBLENDFACTOR_INVCONSTANTALPHA,
+
+        DLBLENDFACTOR_NUM,
+        DLBLENDFACTOR_FORCE_DWORD = 0x7FFFFFFF,
+    };
+
+    class DLBlendState
+    {
+    public:
+        DLBlendState() : m_State(0) {}
+
+        void SetSrcBlendFactor(DLBlendFactor rhs) { m_SrcBlend = (dl_uint32)rhs; }
+        void SetDstBlendFactor(DLBlendFactor rhs) { m_DstBlend = (dl_uint32)rhs; }
+        void SetBlendOperation(DLBlendOperation rhs) { m_BlendOp = (dl_uint32)rhs; }
+        void SetAlphaSrcBlendFactor(DLBlendFactor rhs) { m_SrcBlendAlpha = (dl_uint32)rhs; }
+        void SetAlphaDstBlendFactor(DLBlendFactor rhs) { m_DstBlendAlpha = (dl_uint32)rhs; }
+        void SetAlphaBlendOperation(DLBlendOperation rhs) { m_BlendOpAlpha = (dl_uint32)rhs; }
+
+        DLBlendFactor GetSrcBlendFactor() const { return (DLBlendFactor)m_SrcBlend; }
+        DLBlendFactor GetDstBlendFactor() const { return (DLBlendFactor)m_DstBlend; }
+        DLBlendOperation GetBlendOperation() const { return (DLBlendOperation)m_BlendOp; }
+        DLBlendFactor GetAlphaSrcBlendFactor() const { return (DLBlendFactor)m_SrcBlendAlpha; }
+        DLBlendFactor GetAlphaDstBlendFactor() const { return (DLBlendFactor)m_DstBlendAlpha; }
+        DLBlendOperation GetAlphaBlendOperation() const { return (DLBlendOperation)m_BlendOpAlpha; }
+
+        bool operator==(DLBlendState rhs) const { return m_State == rhs.m_State; }
+        bool operator!=(DLBlendState rhs) const { return m_State != rhs.m_State; }
+
+    private:
+        union
+        {
+            struct
+            {
+                dl_uint32 m_SrcBlend : 5;
+                dl_uint32 m_BlendOp : 3;
+                dl_uint32 m_DstBlend : 8;
+                dl_uint32 m_SrcBlendAlpha : 5;
+                dl_uint32 m_BlendOpAlpha : 3;
+                dl_uint32 m_DstBlendAlpha : 8;
+            };
+            dl_uint32 m_State;
+        };
+    };
+
+    enum DLSamplerState
+    {
+        DLSAMPS_ADDRESS_U,
+        DLSAMPS_ADDRESS_V,
+        DLSAMPS_ADDRESS_W,
+        DLSAMPS_BORDERCOLOR,
+        DLSAMPS_MAG_FILTER,
+        DLSAMPS_MIN_FILTER,
+        DLSAMPS_MIP_FILTER,
+        DLSAMPS_MIPMAPLODBIAS,
+        DLSAMPS_MAXMIPLEVEL,
+        DLSAMPS_MINMIPLEVEL,
+        DLSAMPS_MAXANISOTROPY,
+        DLSAMPS_ANISOTROPYBIAS,
+        DLSAMPS_SRGBTEXTURE,
+        DLSAMPS_MAG_FILTERZ,
+        DLSAMPS_MIN_FILTERZ,
+        DLSAMPS_SEPARATEZFILTER_ENABLE,
+        DLSAMPS_HGRADIENTEXPBIAS,
+        DLSAMPS_VGRADIENTEXPBIAS,
+        DLSAMPS_WHITEBORDERCOLORW,
+        DLSAMPS_POINTBORDERENABLE,
+        DLSAMPS_20,
+        DLSAMPS_21,
+        DLSAMPS_22,
+        DLSAMPS_23,
+
+        DLSAMPS_NUM,
+        DLSAMPS_FORCE_DWORD = 0x7FFFFFFF,
+    };
+
+    enum DLTextureFilterType
+    {
+        DLTEXFILTER_NONE,
+        DLTEXFILTER_NEAREST,
+        DLTEXFILTER_LINEAR,
+        DLTEXFILTER_ANISOTROPIC,
+
+        DLTEXFILTER_NUM,
+        DLTEXFILTER_FORCE_DWORD = 0x7FFFFFFF,
+    };
+
+    enum DLTextureAddressMode
+    {
+        DLTADDR_REPEAT,
+        DLTADDR_MIRROREDREPEAT,
+        DLTADDR_CLAMP,
+        DLTADDR_BORDER,
+        DLTADDR_MIRRORONCE,
+
+        DLTADDR_NUM,
+        DLTADDR_FORCE_DWORD = 0x7FFFFFFF,
+    };
+
+    enum DLClearFlag
+    {
+        DLCLEAR_COLOR = (1 << 0),
+        DLCLEAR_DEPTH = (1 << 1),
+        DLCLEAR_STENCIL = (1 << 2),
+        DLCLEAR_ALL = DLCLEAR_COLOR | DLCLEAR_DEPTH | DLCLEAR_STENCIL,
+
+        DLCLEAR_FORCE_DWORD = 0x7FFFFFFF,
+    };
+
+    enum DLSetSurfacesFlag
+    {
+        DLSETSURFACES_DEFAULT,
+
+        DLSETSURFACES_FORCE_DWORD = 0x7FFFFFFF,
+    };
+
+    enum DLHiZStencilFlushType
+    {
+        DLHIZSTENCILFLUSH_DEFAULT,
+
+        DLHIZSTENCILFLUSH_FORCE_DWORD = 0x7FFFFFFF,
+    };
+
     struct DL_GAMMA_RAMP
     {
         dl_uint16 Red[256];
