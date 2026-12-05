@@ -2,6 +2,8 @@
 
 namespace DLGR
 {
+    class DLSurface;
+
     enum DLTestFunction
     {
         DLTESTFUNC_NEVER,
@@ -258,4 +260,27 @@ namespace DLGR
 		DLINDEXFMT_NUM,
 		DLINDEXFMT_FORCE_DWORD = 0x7FFFFFFF,
 	};
+
+    struct DL_GAMMA_RAMP
+    {
+        dl_uint16 red[256];
+        dl_uint16 green[256];
+        dl_uint16 blue[256];
+    };
+
+    struct DL_SURFACE_SET_ST
+    {
+        DLSurface* pRenderTarget[4];
+        DLSurface* pDepthStencil;
+    };
+
+    struct DL_SURFACE_FLUSH_PARAMETER
+    {
+        dl_uint32 m_Unk[8];
+    };
+
+    struct DL_EDGE_GEOMETRY_INFO
+    {
+        dl_uint64 m_Value;
+    };
 }

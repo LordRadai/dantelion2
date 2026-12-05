@@ -1,6 +1,7 @@
 #pragma once
 #include "DLVector.h"
 #include "DLReferenceCountObject.h"
+#include "DLReferencePointer.inl"
 #include "DLNonCopyable.h"
 #include "DLLifecycleAdapter.h"
 #include "DLNullType.h"
@@ -14,6 +15,7 @@
 #include "DLPoint.h"
 #include "DLSingleton.inl"
 #include "DLTypeList.h"
+#include "DLRect.h"
 #include "detail/DLFunctor.h"
 #include "detail/DLRandomGeneratorLCG.h"
 #include "detail/DLRandomGeneratoXorshift.h"

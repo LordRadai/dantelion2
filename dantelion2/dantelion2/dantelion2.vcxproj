@@ -420,12 +420,14 @@
     <ClInclude Include="Core\Util\detail\DLRandomGeneratorLCG.h" />
     <ClInclude Include="Core\Util\detail\DLRandomGeneratoXorshift.h" />
     <ClInclude Include="Core\Util\DLReferenceCountObject.h" />
+    <ClInclude Include="Core\Util\DLReferencePointer.inl" />
     <ClInclude Include="Core\Util\DLSet.h" />
     <ClInclude Include="Core\Util\DLSingleton.inl" />
     <ClInclude Include="Core\Util\DLTemporaryMemoryTraits.h" />
     <ClInclude Include="Core\Util\DLTypeList.h" />
     <ClInclude Include="Core\Util\DLTypeManipulation.h" />
     <ClInclude Include="Core\Util\DLVector.h" />
+    <ClInclude Include="Core\Util\DLRect.h" />
     <ClInclude Include="Core\Util\PODVector.h" />
     <ClInclude Include="Core\Util\Util.h" />
     <ClInclude Include="CustomDynamicInitializerRegistry.h" />
