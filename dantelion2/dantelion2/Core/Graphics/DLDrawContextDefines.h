@@ -1,4 +1,5 @@
 #pragma once
+#include "Core/Platform/Platform.h"
 
 namespace DLGR
 {
@@ -263,9 +264,9 @@ namespace DLGR
 
     struct DL_GAMMA_RAMP
     {
-        dl_uint16 red[256];
-        dl_uint16 green[256];
-        dl_uint16 blue[256];
+        dl_uint16 Red[256];
+        dl_uint16 Green[256];
+        dl_uint16 Blue[256];
     };
 
     struct DL_SURFACE_SET_ST
@@ -276,11 +277,11 @@ namespace DLGR
 
     struct DL_SURFACE_FLUSH_PARAMETER
     {
-        dl_uint32 m_Unk[8];
+        dl_uint32 Unk[8];
     };
 
     struct DL_EDGE_GEOMETRY_INFO
     {
-        dl_uint64 m_Value;
+        dl_uint64 Value;
     };
 }
