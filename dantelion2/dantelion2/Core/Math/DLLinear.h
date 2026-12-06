@@ -381,8 +381,8 @@ namespace DLMT
         DL_OBB& operator *= (DL_MATRIX44_PARAMTYPE mtx);
         DL_OBB operator * (DL_MATRIX44_PARAMTYPE mtx) const;
 
-        DL_MATRIX44 m_Xform;
         DL_VECTOR4AL m_Extents;
+        DL_MATRIX44 m_Xform;
     };
 
 	struct DL_LSS : public DL_SEGMENT
