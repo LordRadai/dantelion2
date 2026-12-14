@@ -1,6 +1,8 @@
 #include "DLLogger.h"
 #include "Call.h"
 
+#define MAX_LOG_MESSAGE_LENGTH 4096
+
 namespace DLLG
 {
 	typedef void(_cdecl* oLog)(DLLogger*, DLLogLevel, const dl_wchar*, ...);
@@ -30,7 +32,7 @@ namespace DLLG
 		va_start(args, message);
 
 		// Format the string into a local buffer
-		wchar_t buffer[1024];
+		dl_wchar buffer[MAX_LOG_MESSAGE_LENGTH];
 		_vsnwprintf_s(buffer, _TRUNCATE, message, args);
 
 		va_end(args);
@@ -44,7 +46,7 @@ namespace DLLG
 		va_start(args, message);
 
 		// Format the string into a local buffer
-		wchar_t buffer[1024];
+		dl_wchar buffer[MAX_LOG_MESSAGE_LENGTH];
 		_vsnwprintf_s(buffer, _TRUNCATE, message, args);
 
 		va_end(args);
@@ -58,7 +60,7 @@ namespace DLLG
 		va_start(args, message);
 
 		// Format the string into a local buffer
-		wchar_t buffer[1024];
+		dl_wchar buffer[MAX_LOG_MESSAGE_LENGTH];
 		_vsnwprintf_s(buffer, _TRUNCATE, message, args);
 
 		va_end(args);
@@ -72,7 +74,7 @@ namespace DLLG
 		va_start(args, message);
 
 		// Format the string into a local buffer
-		wchar_t buffer[1024];
+		dl_wchar buffer[MAX_LOG_MESSAGE_LENGTH];
 		_vsnwprintf_s(buffer, _TRUNCATE, message, args);
 
 		va_end(args);
@@ -86,7 +88,7 @@ namespace DLLG
 		va_start(args, message);
 
 		// Format the string into a local buffer
-		wchar_t buffer[1024];
+		dl_wchar buffer[MAX_LOG_MESSAGE_LENGTH];
 		_vsnwprintf_s(buffer, _TRUNCATE, message, args);
 
 		va_end(args);
@@ -100,7 +102,7 @@ namespace DLLG
 		va_start(args, message);
 
 		// Format the string into a local buffer
-		wchar_t buffer[1024];
+		dl_wchar buffer[MAX_LOG_MESSAGE_LENGTH];
 		_vsnwprintf_s(buffer, _TRUNCATE, message, args);
 
 		va_end(args);
@@ -114,7 +116,7 @@ namespace DLLG
 		va_start(args, message);
 
 		// Format the string into a local buffer
-		wchar_t buffer[1024];
+		dl_wchar buffer[MAX_LOG_MESSAGE_LENGTH];
 		_vsnwprintf_s(buffer, _TRUNCATE, message, args);
 
 		va_end(args);
