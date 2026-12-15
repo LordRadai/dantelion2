@@ -37,7 +37,7 @@ namespace DLLG
 
 		va_end(args);
 
-		CALL(oLog, 0x8819b0, this, level, buffer);
+		CALL(oLog, 0x8819b0, this, level, L"%s", buffer);
 	}
 
 	void DLLogger::LogDebug(const dl_wchar* message, ...)
@@ -51,7 +51,7 @@ namespace DLLG
 
 		va_end(args);
 
-		CALL(oLogSpecificW, 0x881a00, this, buffer);
+		CALL(oLogSpecificW, 0x881a00, this, L"%s", buffer);
 	}
 
 	void DLLogger::LogInfo(const dl_wchar* message, ...)
@@ -65,7 +65,7 @@ namespace DLLG
 
 		va_end(args);
 
-		CALL(oLogSpecificW, 0x881a50, this, buffer);
+		CALL(oLogSpecificW, 0x881a50, this, L"%s", buffer);
 	}
 
 	void DLLogger::LogNotice(const dl_wchar* message, ...)
@@ -79,7 +79,7 @@ namespace DLLG
 
 		va_end(args);
 
-		CALL(oLogSpecificW, 0x881aa0, this, buffer);
+		CALL(oLogSpecificW, 0x881aa0, this, L"%s", buffer);
 	}
 
 	void DLLogger::LogWarn(const dl_wchar* message, ...)
@@ -93,7 +93,7 @@ namespace DLLG
 
 		va_end(args);
 
-		CALL(oLogSpecificW, 0x881af0, this, buffer);
+		CALL(oLogSpecificW, 0x881af0, this, L"%s", buffer);
 	}
 
 	void DLLogger::LogError(const dl_wchar* message, ...)
@@ -107,7 +107,7 @@ namespace DLLG
 
 		va_end(args);
 
-		CALL(oLogSpecificW, 0x881b40, this, buffer);
+		CALL(oLogSpecificW, 0x881b40, this, L"%s", buffer);
 	}
 
 	void DLLogger::LogFatal(const dl_wchar* message, ...)
@@ -121,6 +121,6 @@ namespace DLLG
 
 		va_end(args);
 
-		CALL(oLogSpecificW, 0x881b90, this, buffer);
+		CALL(oLogSpecificW, 0x881b90, this, L"%s", buffer);
 	}
 }
