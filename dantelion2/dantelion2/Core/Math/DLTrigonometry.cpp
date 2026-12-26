@@ -1,4 +1,5 @@
 #include "DLTrigonometry.h"
+#include "DLConstants.h"
 #include <cmath>
 
 namespace DLMT
@@ -40,11 +41,11 @@ namespace DLMT
 
 	dl_float32 DLDegToRad(dl_float32 degrees)
 	{
-		return degrees * (3.14159265358979323846f / 180.0f);
+		return degrees * (DLMT::PI / 180.0f);
 	}
 
 	dl_float32 DLRadToDeg(dl_float32 radians)
 	{
-		return radians * (180.0f / 3.14159265358979323846f);
+		return radians * (180.0f / DLMT::PI);
 	}
 }
