@@ -72,7 +72,7 @@ namespace DLSY
 
 	DLRuntimeImpl::~DLRuntimeImpl()
 	{
-		CALL(Destructor_t, 0x846870, this);
+		CALL(Destructor_t, 0x846020, this);
 	}
 
 	DLRuntimeImpl* DLRuntimeImpl::GetRuntimeImpl()
