@@ -6,5 +6,6 @@
 #include "DLFileDeviceManager.h"
 #include "DLFileInputStream.h"
 #include "DLFileOutputStream.h"
+#include "DLFileEnumerator.h"
 #include "DLCharacterOutputStreamWriter.h"
 #include "DLCharacterInputStreamReader.h"
