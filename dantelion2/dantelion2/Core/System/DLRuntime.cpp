@@ -6,6 +6,9 @@ namespace DLSY
 	typedef DLRuntime* (_fastcall* GetRuntime_t)();
 	typedef DLRuntimeImpl* (_fastcall* GetRuntimeImpl_t)();
 
+	DLKR::DLAllocator*& DLRuntime::s_pClassAllocator = *reinterpret_cast<DLKR::DLAllocator**>(MODULE_ADDR + 0x16681a0);
+	DLKR::DLAllocator*& DLRuntime::s_pDefaultAllocator = *reinterpret_cast<DLKR::DLAllocator**>(MODULE_ADDR + 0x16681a8);
+
 	DLRuntime* DLRuntime::GetRuntime()
 	{
 		return CALL(GetRuntime_t, 0x8453d0);
@@ -70,11 +73,6 @@ namespace DLSY
 	DLRuntimeImpl::~DLRuntimeImpl()
 	{
 		CALL(Destructor_t, 0x846870, this);
-	}
-
-	DLKR::DLAllocator* DLRuntime::GetDefaultAllocator()
-	{
-		return RUNTIME_ALLOCATOR;
 	}
 
 	DLRuntimeImpl* DLRuntimeImpl::GetRuntimeImpl()

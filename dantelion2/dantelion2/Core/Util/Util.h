@@ -2,6 +2,7 @@
 #include "DLVector.h"
 #include "DLReferenceCountObject.h"
 #include "DLReferencePointer.inl"
+#include "DLExplicitInitializeAdapter.inl"
 #include "DLNonCopyable.h"
 #include "DLLifecycleAdapter.h"
 #include "DLNullType.h"

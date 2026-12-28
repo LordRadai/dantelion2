@@ -428,7 +428,7 @@
     <ClInclude Include="Core\Util\DLTypeManipulation.h" />
     <ClInclude Include="Core\Util\DLVector.h" />
     <ClInclude Include="Core\Util\DLRect.h" />
-    <ClInclude Include="Core\Util\PODVector.h" />
+    <ClInclude Include="Core\Util\DLExplicitInitializeAdapter.inl" />
     <ClInclude Include="Core\Util\Util.h" />
     <ClInclude Include="CustomDynamicInitializerRegistry.h" />
     <ClInclude Include="dantelion2.h" />

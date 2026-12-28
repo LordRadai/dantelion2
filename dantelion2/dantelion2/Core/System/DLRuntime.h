@@ -6,7 +6,8 @@
 #include "DLAssertEventManager.h"
 #include "DLRealTimeServiceManager.h"
 #include "Core/Util/DLProperties.h"
-#include "Core/Util/PODVector.h"
+#include "Core/Util/DLExplicitInitializeAdapter.inl"
+#include "Core/Util/DLVector.h"
 #include "DLExitEventListener.h"
 
 namespace DLSY
@@ -27,7 +28,7 @@ namespace DLSY
 		virtual void SetDefaultAllocator(DLKR::DLAllocator* pAllocator) = 0;
 		virtual dl_bool MountInstalledDisk2(dl_pointer pMountParam) const = 0;
 		virtual dl_bool UnmountInstalledDisk2(dl_pointer pUnmountParam) const = 0;
-		virtual dl_bool MountCacheDisk(dl_bool param_1) const = 0;
+		virtual dl_bool MountCacheDisk(dl_bool param_1) = 0;
 		virtual dl_bool UnmountCacheDisk() const = 0;
 		virtual dl_bool DoesCacheDiskMount() const = 0;
 		virtual dl_bool BeginInstall2(dl_pointer pMountParam) const = 0;
@@ -39,9 +40,12 @@ namespace DLSY
 
 		static void InvokeDebugger();
 		static void Abort();
-		DLKR::DLAllocator* GetDefaultAllocator();
-
+		static DLKR::DLAllocator* GetDefaultAllocator() { return s_pDefaultAllocator; }
+		static DLKR::DLAllocator* GetClassAllocator() { return s_pClassAllocator; }
 		static DLRuntime* GetRuntime();
+
+		static DLKR::DLAllocator*& s_pClassAllocator;
+		static DLKR::DLAllocator*& s_pDefaultAllocator;
 
 		typedef dl_bool(_fastcall* AddExitEventListener_t)(DLRuntime*, DLExitEventListener*, DLExitEventPriority);
 		typedef dl_bool(_fastcall* AddExitEventProc_t)(DLRuntime*, DLExitEventProc, DLExitEventPriority);
@@ -76,62 +80,54 @@ namespace DLSY
 			dl_bool m_bInitialized;
 		};
 
-		virtual dl_bool AddExitEventListener(DLExitEventListener* pListener, DLExitEventPriority priority);
-		virtual dl_bool AddExitEventProc(DLExitEventProc pFn, DLExitEventPriority priority);
-		virtual DLAssertEventManager* GetAssertEventManager() const;
-		virtual DLRealTimeServiceManager* GetRealTimeServiceManager() const;
-		virtual DLUT::DLProperties* GetProperties() const;
-		virtual const dl_wchar* GetVersionString() const;
-		virtual DLStdOutputStream* GetStdOutputStream() { return &m_stdOutputStream; }
-		virtual DLStdOutputStream* GetStdErrorStream() { return &m_stdErrorStream; }
-		virtual DLStdInputStream* GetStdInputStream() { return &m_stdInputStream; }
-		virtual void Exit(dl_int8 exitCode);
-		virtual void SetDefaultAllocator(DLKR::DLAllocator* pAllocator);
-		virtual dl_bool MountInstalledDisk2(dl_pointer pMountParam) const { return true; }
-		virtual dl_bool UnmountInstalledDisk2(dl_pointer pUnmountParam) const { return false; }
-		virtual dl_bool MountCacheDisk(dl_bool param_1);
-		virtual dl_bool UnmountCacheDisk() const { return false; }
-		virtual dl_bool DoesCacheDiskMount() const { return m_bMountedCacheDisk; }
-		virtual dl_bool BeginInstall2(dl_pointer pMountParam) const { return true; }
-		virtual dl_bool EndInstallAndMountDisk2(dl_pointer pMountParam) const { return true; }
-		virtual dl_int GetInstallDirectoryState(const dl_wchar* path) const { return 1; }
-		virtual dl_bool IsReadyToShutdown() const { return false; }
-		virtual dl_bool IsBootByInvitation() const { return false; }
+		struct ExitEventInvoker
+		{
+			union
+			{
+				void (*m_pProc)();
+				DLExitEventListener* m_pListener;
+			};
+
+			dl_bool m_bIsListener;
+		};
+
+		virtual dl_bool AddExitEventListener(DLExitEventListener* pListener, DLExitEventPriority priority) override;
+		virtual dl_bool AddExitEventProc(DLExitEventProc pFn, DLExitEventPriority priority) override;
+		virtual DLAssertEventManager* GetAssertEventManager() const override;
+		virtual DLRealTimeServiceManager* GetRealTimeServiceManager() const override;
+		virtual DLUT::DLProperties* GetProperties() const override;
+		virtual const dl_wchar* GetVersionString() const override;
+		virtual DLStdOutputStream* GetStdOutputStream() override { return &m_stdOutputStream; }
+		virtual DLStdOutputStream* GetStdErrorStream() override { return &m_stdErrorStream; }
+		virtual DLStdInputStream* GetStdInputStream() override { return &m_stdInputStream; }
+		virtual void Exit(dl_int8 exitCode) override;
+		virtual void SetDefaultAllocator(DLKR::DLAllocator* pAllocator) override;
+		virtual dl_bool MountInstalledDisk2(dl_pointer pMountParam) const override { return true; }
+		virtual dl_bool UnmountInstalledDisk2(dl_pointer pUnmountParam) const override { return false; }
+		virtual dl_bool MountCacheDisk(dl_bool param_1) override;
+		virtual dl_bool UnmountCacheDisk() const override { return false; }
+		virtual dl_bool DoesCacheDiskMount() const override { return m_bMountedCacheDisk; }
+		virtual dl_bool BeginInstall2(dl_pointer pMountParam) const override { return true; }
+		virtual dl_bool EndInstallAndMountDisk2(dl_pointer pMountParam) const override { return true; }
+		virtual dl_int GetInstallDirectoryState(const dl_wchar* path) const override { return 1; }
+		virtual dl_bool IsReadyToShutdown() const override { return false; }
+		virtual dl_bool IsBootByInvitation() const override { return false; }
 		virtual ~DLRuntimeImpl();
 
 		static DLRuntimeImpl* GetRuntimeImpl();
 
 	private:
-		DLUT::PODVectorBase m_unkVector;
-		DLUT::PODVectorBase m_unkVector2;
+		DLUT::DLExplicitInitializeAdapter<DLUT::DLVector<ExitEventInvoker> > m_userExitListeners;
+		DLUT::DLExplicitInitializeAdapter<DLUT::DLVector<ExitEventInvoker> > m_systemExitListeners;
 		DLStdOutputStreamImpl m_stdErrorStream;
 		DLStdInputStreamImpl m_stdInputStream;
 		DLStdOutputStreamImpl m_stdOutputStream;
-		DLAssertEventManagerImpl m_assertEventManager;
-		dl_bool m_bVar1A0;
-		dl_bool m_bVar1A1;
-		dl_bool m_bVar1A2;
-		dl_bool m_bVar1A3;
-		dl_bool m_bVar1A4;
-		dl_bool m_bVar1A5;
-		dl_bool m_bVar1A6;
-		dl_bool m_bAssertEventManagerInitialized;
+		DLUT::DLExplicitInitializeAdapter<DLAssertEventManagerImpl> m_assertEventManager;
 		DLRealTimeServiceManagerImpl* m_pRSMgr;
-		DLUT::DLProperties m_systemProperties;
-		dl_bool m_bVar1C8;
-		dl_bool m_bVar1C9;
-		dl_bool m_bVar1CA;
-		dl_bool m_bVar1CB;
-		dl_bool m_bVar1CC;
-		dl_bool m_bVar1CD;
-		dl_bool m_bVar1CE;
-		dl_bool m_bPropertiesInitialized;
+		DLUT::DLExplicitInitializeAdapter<DLUT::DLProperties> m_systemProperties;
 		dl_bool m_bRealTimeServiceManagerInitialized;
 		dl_bool m_bMountedCacheDisk;
 
 		typedef void(_fastcall* oLoadSystemProperties)(DLRuntimeImpl*, SysPropFilePath*, dl_pointer);
 	};
-
-#define RUNTIME_CLASS_ALLOCATOR *(DLKR::DLAllocator**)(MODULE_ADDR + 0x16681a0)
-#define RUNTIME_ALLOCATOR *(DLKR::DLAllocator**)(MODULE_ADDR + 0x16681a8)
 }

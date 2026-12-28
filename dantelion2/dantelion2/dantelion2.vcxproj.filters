@@ -435,7 +435,7 @@
     <ClInclude Include="Core\System\DLExitEventListener.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Core\Util\PODVector.h">
+    <ClInclude Include="Core\Util\DLExplicitInitializeAdapter.inl">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="Core\Assert\DLAssert.h">
